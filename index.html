@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>视频水印工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>视频水印工具</h1>
+        <p>去除水印 / 添加水印，在线处理，保留声音。</p>
+      </header>
+
+      <!-- 功能切换 -->
+      <section class="panel tab-panel">
+        <button id="tabRemove" class="tab active">去除水印</button>
+        <button id="tabAdd" class="tab">添加水印</button>
+      </section>
+
+      <!-- 通用：选择视频 -->
+      <section class="panel controls">
+        <div class="row">
+          <label for="videoInput" class="label">选择视频</label>
+          <input id="videoInput" type="file" accept="video/*" />
+        </div>
+
+        <!-- 去水印参数 -->
+        <div id="removeOptions">
+          <div class="row row-grid">
+            <label class="label" for="removeMode">去除方式</label>
+            <select id="removeMode">
+              <option value="blur" selected>智能填充（推荐）</option>
+              <option value="delogo">智能修复（delogo）</option>
+              <option value="black">纯色覆盖</option>
+            </select>
+            <label class="label" for="blurStrength">模糊强度</label>
+            <input id="blurStrength" type="range" min="5" max="50" value="25" step="1" />
+          </div>
+          <div class="row row-grid rect-grid">
+            <label class="label" for="xInput">X (%)</label>
+            <input id="xInput" type="number" min="0" max="100" value="70" step="0.1" />
+            <label class="label" for="yInput">Y (%)</label>
+            <input id="yInput" type="number" min="0" max="100" value="80" step="0.1" />
+            <label class="label" for="wInput">宽 (%)</label>
+            <input id="wInput" type="number" min="1" max="100" value="24" step="0.1" />
+            <label class="label" for="hInput">高 (%)</label>
+            <input id="hInput" type="number" min="1" max="100" value="12" step="0.1" />
+          </div>
+        </div>
+
+        <!-- 加水印参数 -->
+        <div id="addOptions" class="hidden">
+          <div class="row">
+            <label class="label" for="watermarkText">水印文字</label>
+            <input id="watermarkText" type="text" value="Sample Watermark" placeholder="输入水印文字" />
+          </div>
+          <div class="row row-grid">
+            <label class="label" for="wmFontSize">字号</label>
+            <input id="wmFontSize" type="number" min="12" max="120" value="36" />
+            <label class="label" for="wmColor">颜色</label>
+            <input id="wmColor" type="color" value="#ffffff" />
+          </div>
+          <div class="row row-grid">
+            <label class="label" for="wmOpacity">透明度</label>
+            <div class="range-with-value">
+              <input id="wmOpacity" type="range" min="0.05" max="1" value="0.3" step="0.05" />
+              <span id="wmOpacityValue" class="range-value">0.3</span>
+            </div>
+          </div>
+          <div class="row row-grid">
+            <label class="label" for="wmPosition">位置</label>
+            <select id="wmPosition">
+              <option value="topleft">左上</option>
+              <option value="topright">右上</option>
+              <option value="bottomleft">左下</option>
+              <option value="bottomright" selected>右下</option>
+              <option value="center">居中</option>
+              <option value="tile">平铺</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="processBtn" disabled>开始处理</button>
+          <a id="downloadBtn" class="button button-secondary disabled" download>下载结果</a>
+        </div>
+        <div class="status-wrap">
+          <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+          <p id="statusText" class="status">请先上传一个视频文件。</p>
+        </div>
+      </section>
+
+      <!-- 预览 -->
+      <section class="panel preview-panel">
+        <h2>预览与框选</h2>
+        <p class="tip">去水印模式下，在视频画面上拖拽框选水印区域。</p>
+        <div class="preview-container">
+          <div id="emptyState" class="empty-state">上传视频后可在画面上直接拖拽框选</div>
+          <div id="videoStage" class="video-stage hidden">
+            <video id="video" controls playsinline></video>
+            <div id="selection" class="selection"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="ffmpeg/ffmpeg.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --surface: #121a30;
+  --surface-2: #1a2442;
+  --text: #ecf0ff;
+  --muted: #adb7d6;
+  --accent: #4f8cff;
+  --danger: #ff5d73;
+  --border: #2a375f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #17254a 0%, var(--bg) 45%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.app-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  padding: 16px;
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: grid;
+  gap: 8px;
+}
+
+.row + .row,
+.row + .row-grid,
+.row-grid + .row-grid {
+  margin-top: 6px;
+}
+
+.row-grid {
+  grid-template-columns: 90px 1fr 90px 1fr;
+  align-items: center;
+}
+
+.rect-grid {
+  grid-template-columns: 65px 1fr 65px 1fr 65px 1fr 65px 1fr;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input,
+select,
+button,
+.button {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #101834;
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+input[type="file"] {
+  padding: 8px;
+}
+
+input[type="range"] {
+  padding: 0;
+}
+
+button,
+.button {
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.button-secondary {
+  background: #2f4ea6;
+}
+
+button:disabled,
+.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.status-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #091228;
+  border: 1px solid var(--border);
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #43d2ff, #6f8dff);
+  transition: width 0.2s ease;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tip {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-container {
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  background: #090f1f;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.video-stage {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  max-width: 100%;
+}
+
+.video-stage.hidden,
+.empty-state.hidden {
+  display: none;
+}
+
+video {
+  width: min(100%, 860px);
+  max-width: 100%;
+  max-height: 70vh;
+  display: block;
+  background: black;
+  cursor: crosshair;
+}
+
+.selection {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 2px solid #ff4d4f;
+  background: rgba(255, 77, 79, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.45);
+  pointer-events: none;
+  display: none;
+  z-index: 3;
+}
+
+@media (max-width: 900px) {
+  .row-grid,
+  .rect-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+/* Tab 切换 */
+.tab-panel {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  height: 46px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab:first-child { border-radius: 14px 0 0 14px; }
+.tab:last-child  { border-radius: 0 14px 14px 0; }
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+input[type="color"] {
+  padding: 2px;
+  cursor: pointer;
+}
+
+/* 去水印/加水印选项区内部间距 */
+#removeOptions,
+#addOptions {
+  display: grid;
+  gap: 14px;
+}
+
+/* 滑块 + 数值显示 */
+.range-with-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-with-value input[type="range"] {
+  flex: 1;
+}
+
+.range-value {
+  min-width: 36px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
